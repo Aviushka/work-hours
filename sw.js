@@ -1,4 +1,4 @@
-const CACHE='work-hours-v3-4';
+const CACHE='work-hours-v3-5-layout2';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{let c=await caches.open(CACHE);await c.addAll(SHELL.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(let k of await caches.keys())if(k.startsWith('work-hours-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
